@@ -2,60 +2,60 @@
 
 class mf_webshop
 {
-	var $meta_prefix = 'mf_ws_';
-	var $cookie_name;
-	var $cookie_value;
-	var $range_min = "";
-	var $range_max = "";
-	var $interval_amount = 0;
-	var $interval_count = 0;
-	var $arr_interval_type_data = [];
-	var $post_type_categories = 'mf_category';
-	var $post_type_products = 'mf_product';
-	var $post_type_variations = __CLASS__.'_variation';
-	var $post_type_custom_categories = 'mf_cust_cat';
-	var $post_type_document_type = 'mf_doc_type';
-	var $post_type_orders = __CLASS__.'_orders';
-	var $post_type_location = 'mf_location';
-	var $post_type_customers = 'mf_customer';
-	var $post_type_delivery_type = 'mf_delivery';
-	var $template_used = [];
-	var $product_id = 0;
-	var $product_meta;
-	var $product_title;
-	var $product_description;
-	var $product_has_content;
-	var $arr_category_id;
-	var $product_image;
-	var $product_price;
-	var $product_url;
-	var $product_time_limit;
-	var $show_in_result;
-	var $product_has_email;
-	var $size_amount;
-	var $price_amount;
-	var $number_amount;
-	var $search_url;
-	var $product_coordinates;
-	var $product_map;
-	var $product_categories;
-	var $product_address;
-	var $product_location;
-	var $product_data;
-	var $product_clock;
-	var $result;
-	var $meta_id;
-	var $meta_title;
-	var $meta_name;
-	var $meta_type;
-	var $meta_public;
-	var $meta_symbol;
+	public $meta_prefix = 'mf_ws_';
+	public $cookie_name;
+	public $cookie_value;
+	public $range_min = "";
+	public $range_max = "";
+	public $interval_amount = 0;
+	public $interval_count = 0;
+	public $arr_interval_type_data = [];
+	public $post_type_categories = 'mf_category';
+	public $post_type_products = 'mf_product';
+	public $post_type_variations = __CLASS__.'_variation';
+	public $post_type_custom_categories = 'mf_cust_cat';
+	public $post_type_document_type = 'mf_doc_type';
+	public $post_type_orders = __CLASS__.'_orders';
+	public $post_type_location = 'mf_location';
+	public $post_type_customers = 'mf_customer';
+	public $post_type_delivery_type = 'mf_delivery';
+	public $template_used = [];
+	public $product_id = 0;
+	public $product_meta;
+	public $product_title;
+	public $product_description;
+	public $product_has_content;
+	public $arr_category_id;
+	public $product_image;
+	public $product_price;
+	public $product_url;
+	public $product_time_limit;
+	public $show_in_result;
+	public $product_has_email;
+	public $size_amount;
+	public $price_amount;
+	public $number_amount;
+	public $search_url;
+	public $product_coordinates;
+	public $product_map;
+	public $product_categories;
+	public $product_address;
+	public $product_location;
+	public $product_data;
+	public $product_clock;
+	public $result;
+	public $meta_id;
+	public $meta_title;
+	public $meta_name;
+	public $meta_type;
+	public $meta_public;
+	public $meta_symbol;
 
-	var $order_cart_hash;
-	var $arr_meta_keys = ['first_name', 'last_name', 'contact_phone', 'contact_email', 'address_street', 'address_zip', 'address_city']; //, 'address_co', 'address_country'
-	var $order_details;
+	public $order_cart_hash;
+	public $arr_meta_keys = ['first_name', 'last_name', 'contact_phone', 'contact_email', 'address_street', 'address_zip', 'address_city']; //, 'address_co', 'address_country'
+	public $order_details;
 
-	var $footer_output;
+	public $footer_output;
 
 	function __construct()
 	{
@@ -10337,13 +10337,13 @@ if(class_exists('mf_import'))
 {
 	class mf_webshop_import extends mf_import
 	{
-		var $obj_webshop;
-		var $prefix;
-		var $table = "posts";
-		var $post_type;
-		var $arr_actions = array('import');
-		var $columns = [];
-		var $arr_type = array(
+		public $obj_webshop;
+		public $prefix;
+		public $table = "posts";
+		public $post_type;
+		public $arr_actions = array('import');
+		public $columns = [];
+		public $arr_type = array(
 			'description',
 			'number',
 			'price',
@@ -10361,7 +10361,7 @@ if(class_exists('mf_import'))
 			'local_address',
 			'phone',
 		);
-		var $unique_columns = array(
+		public $unique_columns = array(
 			'post_title',
 		);
 
