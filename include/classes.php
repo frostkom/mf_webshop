@@ -9428,7 +9428,9 @@ class mf_webshop
 			switch($arr_json['status'])
 			{
 				case 'succeeded':
-					if((int)$arr_json['amount'] !== (int)round($arr_cart_data['response_webshop_cart']['total_sum_raw'] * 100) || strtolower($arr_json['currency']) !== strtolower($setting_webshop_currency) || (int)($arr_json['metadata']['order_id'] ?? '') !== (int)$order_id)
+					$expected_amount = (int)round($arr_cart_data['response_webshop_cart']['total_sum_stripe_raw'] * 100);
+
+					if((int)$arr_json['amount'] !== $expected_amount || strtolower($arr_json['currency']) !== strtolower($setting_webshop_currency) || (int)($arr_json['metadata']['order_id'] ?? '') !== (int)$order_id)
 					{
 						do_log(__FUNCTION__." - Payment mismatch for order ".$order_id.": ".var_export($arr_json, true));
 
