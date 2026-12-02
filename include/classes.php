@@ -3465,11 +3465,13 @@ class mf_webshop
 
 		$obj_encryption = new mf_encryption(__CLASS__);
 
-		$order_key = check_var('order_key');
+		$order_key = str_replace(" ", "+", check_var('order_key'));
 
 		$out .= "<div".parse_block_attributes(array('class' => "widget webshop_order_confirmation square", 'attributes' => $attributes)).">";
 
-			if($order_id > 0 && $order_id == $obj_encryption->decrypt($order_key, md5(AUTH_KEY)))
+			$order_id_check = $obj_encryption->decrypt($order_key, md5(AUTH_KEY));
+
+			if($order_id > 0 && $order_id == $order_id_check)
 			{
 				$order_status = get_post_meta($order_id, $this->meta_prefix.'order_status', true);
 
@@ -3961,7 +3963,7 @@ class mf_webshop
 
 				if(IS_SUPER_ADMIN)
 				{
-					$out .= "<p>".$order_id." == ".$obj_encryption->decrypt($order_key, md5(AUTH_KEY))." (".$order_key.")</p>";
+					$out .= "<p>".$order_id." == ".$order_id_check." (".$order_key.")</p>";
 				}
 			}
 
