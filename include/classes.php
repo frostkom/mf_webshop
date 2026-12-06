@@ -3233,7 +3233,7 @@ class mf_webshop
 
 				//$out .= "<div class='is-layout-flex wp-block-buttons-is-layout-flex'>";
 
-					if($product_price > 0)
+					if($product_price != '')
 					{
 						$out .= "<div class='wp-block-button cart_buttons'>";
 
@@ -6714,7 +6714,7 @@ class mf_webshop
 						$post_name = $this->get_post_name_for_type($column);
 						$post_meta = get_post_meta($post_id, $this->meta_prefix.$post_name, true);
 
-						if($post_meta > 0)
+						if($post_meta != '')
 						{
 							echo $this->display_price(array('price' => $post_meta, 'suffix' => true));
 						}
