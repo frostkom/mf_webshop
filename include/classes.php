@@ -7514,9 +7514,7 @@ class mf_webshop
 		}
 
 		nocache_headers();
-		header('Content-Type: application/json');
-		echo json_encode($json_output);
-		die();
+		wp_send_json($json_output);
 	}
 
 	function get_timeline()
@@ -7583,9 +7581,7 @@ class mf_webshop
 		}
 
 		nocache_headers();
-		header('Content-Type: application/json');
-		echo json_encode($json_output);
-		die();
+		wp_send_json($json_output);
 	}
 
 	function add_to_cart($json_output, $product_id, $arr_variations = [])
@@ -8875,9 +8871,7 @@ class mf_webshop
 		}
 
 		nocache_headers();
-		header('Content-Type: application/json');
-		echo json_encode($json_output);
-		die();
+		wp_send_json($json_output);
 	}
 
 	function get_user_info($type)
@@ -9042,9 +9036,7 @@ class mf_webshop
 		$json_output['success'] = true;
 		$json_output['response_fields'] = $out;
 
-		header("Content-Type: application/json");
-		echo json_encode($json_output);
-		die();
+		wp_send_json($json_output);
 	}
 
 	function api_webshop_order_update()
@@ -9166,9 +9158,7 @@ class mf_webshop
 		}
 
 		nocache_headers();
-		header('Content-Type: application/json');
-		echo json_encode($json_output);
-		die();
+		wp_send_json($json_output);
 	}
 
 	function api_webshop_get_order_cart_hash()
@@ -9188,9 +9178,7 @@ class mf_webshop
 		}
 
 		nocache_headers();
-		header('Content-Type: application/json');
-		echo json_encode($json_output);
-		die();
+		wp_send_json($json_output);
 	}
 
 	function api_webshop_update_product_amount()
@@ -9267,9 +9255,7 @@ class mf_webshop
 		}
 
 		nocache_headers();
-		header('Content-Type: application/json');
-		echo json_encode($json_output);
-		die();
+		wp_send_json($json_output);
 	}
 
 	function api_webshop_buy_button()
@@ -9299,9 +9285,7 @@ class mf_webshop
 		}
 
 		nocache_headers();
-		header('Content-Type: application/json');
-		echo json_encode($json_output);
-		die();
+		wp_send_json($json_output);
 	}
 
 	function api_webshop_add_to_cart()
@@ -9316,9 +9300,7 @@ class mf_webshop
 		$json_output = $this->add_to_cart($json_output, $product_id, $arr_variations);
 
 		nocache_headers();
-		header('Content-Type: application/json');
-		echo json_encode($json_output);
-		die();
+		wp_send_json($json_output);
 	}
 
 	function get_posted_variations($product_id)
