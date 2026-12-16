@@ -1,6 +1,7 @@
 .mf_product-template-default .wp-block-post-featured-image
 {
-	background: #fff;
+	background: rgba(0, 0, 0, .03);
+	border: .2em solid #fff;
 	border-radius: .5em;
 	box-shadow: 0 .2em .4em rgba(0, 0, 0, .15);
 	margin-bottom: .5em !important;

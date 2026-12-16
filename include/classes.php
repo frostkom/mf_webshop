@@ -3034,19 +3034,18 @@ class mf_webshop
 	{
 		global $post;
 
-		$out = "";
+		do_action('load_lightbox');
 
-		$arr_product_images = get_post_meta($post->ID, $this->meta_prefix.'product_image', false);
+		$plugin_include_url = plugin_dir_url(__FILE__);
+		mf_enqueue_style('style_webshop_more_images', $plugin_include_url."style_more_images.css");
 
-		if(is_array($arr_product_images) && count($arr_product_images) > 0)
-		{
-			do_action('load_lightbox');
+		// Has to be outside of the loop for the CSS to work on the main image
+		$out = "<div".parse_block_attributes(array('class' => "widget webshop_more_images", 'attributes' => $attributes)).">";
 
-			$plugin_include_url = plugin_dir_url(__FILE__);
-			mf_enqueue_style('style_webshop_more_images', $plugin_include_url."style_more_images.css");
+			$arr_product_images = get_post_meta($post->ID, $this->meta_prefix.'product_image', false);
 
-			$out .= "<div".parse_block_attributes(array('class' => "widget webshop_more_images", 'attributes' => $attributes)).">";
-
+			if(is_array($arr_product_images) && count($arr_product_images) > 0)
+			{
 				foreach($arr_product_images as $image_id)
 				{
 					$image_url = $image_tag = "";
@@ -3064,9 +3063,9 @@ class mf_webshop
 						<a href='".$image_url."'>".$image_tag."</a>
 					</div>";
 				}
+			}
 
-			$out .= "</div>";
-		}
+		$out .= "</div>";
 
 		return $out;
 	}
